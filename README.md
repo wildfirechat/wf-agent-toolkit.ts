@@ -141,6 +141,51 @@ curl -X POST http://localhost:3100/mcp \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
 ```
 
+### 自动化测试脚本
+
+项目提供了 `scripts/test-http.mjs`，可自动验证 MCP 协议、工具注册以及各工具调用。
+
+```bash
+# 先启动 HTTP 模式服务（示例端口 3100）
+WF_MCP_PORT=3100 npm start
+
+# 另开终端，运行测试
+npm test                    # 仅验证协议 + 34 个工具是否注册
+npm test -- --port 3100     # 指定端口
+npm run test:tools          # 测试所有工具调用（需配置凭证）
+```
+
+不带凭证时，脚本只验证健康检查、初始化、会话管理和工具列表。要测试实际工具调用，设置以下环境变量：
+
+```bash
+export WF_TEST_ROBOT_ID=your_robot_id
+export WF_TEST_ROBOT_SECRET=your_robot_secret
+export WF_TEST_TARGET_USER=existing_user_id      # 用于用户/消息相关工具
+export WF_TEST_TARGET_GROUP=existing_group_id    # 用于群组只读工具
+export WF_TEST_TARGET_MESSAGE_UID=123456         # 用于 reply/recall/update
+export WF_TEST_IMAGE_URL=https://example.com/test.png
+export WF_TEST_FILE_URL=https://example.com/test.txt
+export WF_TEST_FILE_NAME=test.txt
+```
+
+测试写操作时，显式开启对应范围：
+
+```bash
+# 测试消息发送工具
+npm test -- --send
+
+# 测试群组创建/修改等（会在 IM 服务器上创建一个测试群组）
+npm test -- --group
+
+# 测试解散/踢人/转让等高风险群组操作
+npm test -- --destructive
+
+# 测试全部工具
+npm run test:tools
+```
+
+> 安全提示：`--destructive` 会实际执行解散群组、踢出成员、转让群主等操作，请确保在测试环境使用。
+
 ## API 接口说明
 
 所有工具的前两个参数均为认证信息：
