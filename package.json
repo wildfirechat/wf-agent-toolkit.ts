@@ -1,7 +1,7 @@
 {
-  "name": "wf-agent-tools",
+  "name": "@wildfirechat/agent-toolkit",
   "version": "1.0.0",
-  "description": "Wildfire Agent Tools — 野火 IM 机器人 / Server API 的 MCP 服务与 CLI",
+  "description": "Wildfire Agent Toolkit — 野火 IM 机器人 / Server API 的 MCP 服务与 CLI",
   "type": "module",
   "main": "dist/index.js",
   "exports": {

@@ -1,4 +1,4 @@
-# 野火 Agent Tools（wf-agent-tools）
+# 野火 Agent 工具集（@wildfirechat/agent-toolkit）
 
 把野火 IM 的 **Robot API**、**Server API（Admin API）** 和 **Agent 交互协议** 封装为 Agent 可直接调用的工具，同时提供 MCP Server 与 CLI 两种入口。
 
@@ -46,7 +46,7 @@ MCP Server 不会监听 IM 回调。
 
 ### 1.3 不做旧版兼容
 
-这是新的 `wf-agent-tools` 包，不保留：
+这是新的 `@wildfirechat/agent-toolkit` 包，不保留：
 
 - 旧包名 `wf-robot-mcp-server`
 - 旧 bin `wf-robot-mcp-server`
@@ -216,7 +216,7 @@ node --env-file=.env dist/mcp/server-api.js
   "mcpServers": {
     "wf-robot": {
       "command": "node",
-      "args": ["/absolute/path/to/wf-agent-tools/dist/mcp/robot.js"],
+      "args": ["/absolute/path/to/agent-toolkit/dist/mcp/robot.js"],
       "env": {
         "WF_IM_SERVER_URL": "http://your-im-server",
         "WF_ROBOT_ID": "your_robot_id",
@@ -225,7 +225,7 @@ node --env-file=.env dist/mcp/server-api.js
     },
     "wf-server-api": {
       "command": "node",
-      "args": ["/absolute/path/to/wf-agent-tools/dist/mcp/server-api.js"],
+      "args": ["/absolute/path/to/agent-toolkit/dist/mcp/server-api.js"],
       "env": {
         "WF_SERVER_API_URL": "http://your-im-server:18080",
         "WF_SERVER_API_SECRET": "your_admin_secret"
