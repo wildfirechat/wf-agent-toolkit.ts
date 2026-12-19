@@ -1,0 +1,33 @@
+wf-agent-tools
+=============
+
+This product includes a vendored copy of the WildfireChat JavaScript Server SDK
+(`@wildfirechat/server-sdk`, version 1.0.3), located at:
+
+    src/vendor/wildfire-sdk/
+
+The SDK is licensed under the MIT License. It is included so that the package can
+be installed and run without a local `file:../server-sdk.js` dependency. The API
+contracts used by this project were cross-checked against the Wildfire Java
+Server SDK v1.5.1 under `server/sdk`.
+
+The Agent Interaction Protocol payload builders (message types 200-209 and
+scope=31 state) live in `src/core/message.ts` and are maintained by this project,
+because the vendored JS SDK does not yet include the Agent message content classes.
+
+Local compatibility patches applied to the vendored SDK
+--------------------------------------------------------
+1. `src/vendor/wildfire-sdk/utils/longJson.js` — serializes well-known Java long
+   fields (`messageUid`, `messageId`, `beforeUid`, `feedId`, `sessionId`, ...)
+   as exact JSON number literals. The Wildfire server rejects these fields when
+   they are sent as JSON strings, and JavaScript `JSON.stringify` cannot emit
+   exact integers above `Number.MAX_SAFE_INTEGER` from a `number`.
+2. `src/vendor/wildfire-sdk/utils/httpUtils.js`, `robotService.js`,
+   `channelServiceApi.js` — use the serializer above instead of
+   `JSON.stringify`.
+3. `src/vendor/wildfire-sdk/groupAdmin.js`, `robotService.js` — serialize an
+   absent `member_extra` as `""` instead of `null`; the local Wildfire server
+   rejects `member_extra: null` on `/robot/group/create`.
+
+These patches are maintained by this project and should be re-applied if the
+vendored SDK is upgraded.

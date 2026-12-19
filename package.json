@@ -1,23 +1,42 @@
 {
-  "name": "wf-robot-mcp-server",
+  "name": "wf-agent-tools",
   "version": "1.0.0",
-  "description": "野火机器人 MCP Server - Wildfire Robot MCP Server",
+  "description": "Wildfire Agent Tools — 野火 IM 机器人 / Server API 的 MCP 服务与 CLI",
   "type": "module",
   "main": "dist/index.js",
-  "bin": {
-    "wf-robot-mcp-server": "dist/index.js"
+  "exports": {
+    ".": "./dist/index.js"
   },
+  "bin": {
+    "wf-robot-mcp": "dist/mcp/robot.js",
+    "wf-server-api-mcp": "dist/mcp/server-api.js",
+    "wf-robot": "dist/cli/robot.js",
+    "wf-server-api": "dist/cli/server-api.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "NOTICE",
+    "LICENSE"
+  ],
   "scripts": {
+    "generate": "node scripts/generate-catalog.mjs",
     "build": "tsc",
-    "start": "node dist/index.js",
-    "dev": "tsc && node dist/index.js",
-    "test": "node scripts/test-http.mjs",
-    "test:http": "node scripts/test-http.mjs",
-    "test:tools": "node scripts/test-http.mjs --all"
+    "prestart:robot-mcp": "npm run build",
+    "start:robot-mcp": "node dist/mcp/robot.js",
+    "prestart:server-api-mcp": "npm run build",
+    "start:server-api-mcp": "node dist/mcp/server-api.js",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "test:unit": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "@wildfirechat/server-sdk": "file:../server-sdk.js",
+    "base64-arraybuffer": "^1.0.2",
+    "long": "^5.2.1",
     "sharp": "^0.35.1",
     "zod": "^4.0.0"
   },
@@ -27,8 +46,11 @@
   },
   "keywords": [
     "wildfirechat",
+    "wildfire",
     "mcp",
+    "agent",
     "robot",
+    "cli",
     "im"
   ],
   "license": "MIT"
